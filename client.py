@@ -2,15 +2,10 @@ import time
 import socket
 import os
 
-os.system('cls')
+os.system('cls' if os.name == 'nt' else 'clear')
 socket_server = socket.socket()
-server_host = socket.gethostname()
-
-ip = socket.gethostbyname(server_host)
-
 port = 8080
 
-print('This is your IP address: ',ip)
 server_host = input('Enter host\'s IP address: ')
 name = input('Enter your username: ')
 
