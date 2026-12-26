@@ -5,14 +5,30 @@ import random
 from time import sleep
 import os
 
-os.system('cls')
+
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+
+def my_ip():
+    # Asks the system which address it uses on the network. Nothing is sent.
+    probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        probe.connect(('192.0.2.1', 80))
+        return probe.getsockname()[0]
+    except OSError:
+        return '127.0.0.1'
+    finally:
+        probe.close()
+
+
+clear()
 new_socket = socket.socket()
-host_name = socket.gethostname()
-s_ip = socket.gethostbyname(host_name)
+s_ip = my_ip()
 k = False
 port = 8080
 
-new_socket.bind((host_name, port))
+new_socket.bind(('', port))
 print( "Binding successful!\n")
 print("\nThis is your IP: ", s_ip, "\n")
 
@@ -37,7 +53,7 @@ print("\n\n Write the first number that you think makes the game start (a number
 sleep(1)
 print(".....")
 sleep(10)
-os.system('cls')
+clear()
 r = 0
 
 def send():
@@ -47,13 +63,13 @@ def send():
     print(client, ':', message)
     if message == 'exit':
         conn.close()
-        os.system('cls')
+        clear()
         sys.exit()
     elif message == 'help':
         print('\nCommands:\n\nhelp - Displays this menu\n\nexit - Exits the game\n\nclean - Clears the screen\n\n')
         sleep(1)
     elif message == 'clean':
-        os.system('cls')
+        clear()
     elif message == str(rand):
         print('\nYou chose correct number!\n\n')
         print("The game starts")
@@ -74,7 +90,7 @@ def send():
     elif message == "Y":
         print("I Should clean this off and go home I don't want to deal with this guy jokes!\n\n")
         sleep(1)
-        os.system('cls')
+        clear()
         exit()
     elif message == "N":
         print("I should call his mom or someone!\nI am calling his mom\n\n**RING RING RING** ......\n Hello miss I was with jack and he is missing what should I do, there is blood in the sink too, I am not sure if its his.\nMam can you hear me?! .........\n\n what's going on with this family?! **LIGHTS GO OUT**\n\n^%^!#(!(**((@&*!#\nJack dude this is not funny I am leaving\n")
@@ -90,12 +106,12 @@ def send():
         print("**PAGH PAGH** The windows is broken, runnnnnnnnnnnnnnnn")
         print("\nYou Won\n")
         sleep(2)
-        os.system('cls')
+        clear()
         exit()
     elif message == "dog":
         print("**Bark Bark Bark** I can't use her, she is gonna die!\nYou are too brutal you lost")
         sleep(1)
-        os.system('cls')
+        clear()
         exit()
     elif message == "15":
         print("Jack where are you dude?!\nThis is not funny at all. (what was that sound, it was from basement) **PAGH** **TURNS ON THE LIGHT**\nYou here? I'm gonna kill you if I find you! **GASP** what is that?!!!!!!!!!!!!!!\n\n(RUN RUN)\nbreak the window with a chair and run!")
@@ -105,14 +121,14 @@ def send():
         if r == 10:
             print("YOU ARE SAFE, YOU WON!")
             sleep(7)
-            os.system('cls')
+            clear()
             exit()
     elif message == "12":
         print("Jack where are you man?\n\n**PAGH** I am here what's up?\nnothing where were you? I think you went out, the computer is unlocked by the way!\nOh ok thanks.")
         print("\nno worries man")
         print("\n\nVery boring ending but you won!")
         sleep(5)
-        os.system('cls')
+        clear()
         exit()
     elif message == "13":
         print("JackKKKKKKKKKKKKKKKKKKKKKKKKK\nJackkkkkkkkkkkkkkkk\n**WHOOF WHOOF** what was that?!\nwhere is that from?\nupstairs\ngarden\nbasement")
@@ -139,12 +155,12 @@ def send():
         print("That's what I am talking about, get away, yeah run away.\nJack you are bleeding, I am calling 911, you are gonna be ok, ok?")
         print("YOU WON, NICE ENDING")
         sleep(5)
-        os.system('cls')
+        clear()
         exit()
     elif message == "bbq":
         print("who do you think I am, superman? my friend is dying, I should save him with another tool\nYou know what, you lost because this is not even funny my guy\nYOU LOST DUE TO NOT BEING SMART!")
         sleep(2)
-        os.system('cls')
+        clear()
         exit()
 
 while True:
@@ -153,5 +169,5 @@ while True:
     except:
         print("there is a Problem in the script!")
         time.sleep(5)
-        os.system('cls')
+        clear()
         exit()
